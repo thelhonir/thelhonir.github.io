@@ -22,13 +22,19 @@
       if (k < 1) requestAnimationFrame(step);
     });
   }
-  // [mood, how long, rainbow], with a calm pause before each
-  var acts = [['smirk', 2600], ['wow', 3200, true], ['frown', 1400], ['smirk', 2600]], n = 0;
+  // [mood, how long], with a calm pause before each
+  var acts = [['smirk', 2600], ['wow', 2400], ['frown', 1400]], n = 0;
   (function next() {
     setTimeout(function () {
       var a = acts[n++ % acts.length];
-      mood(a[0]); body.classList.toggle('rainbow', !!a[2]);
-      setTimeout(function () { mood('calm'); body.classList.remove('rainbow'); next(); }, a[1]);
+      mood(a[0]);
+      setTimeout(function () { mood('calm'); next(); }, a[1]);
     }, 3500 + Math.random() * 3000);
   })();
+  // the rainbow comes on its own clock, whatever the mood: first after 4 s, then every 12 to 20 s, for 3 s
+  setTimeout(function rainbow() {
+    body.classList.add('rainbow');
+    setTimeout(function () { body.classList.remove('rainbow'); }, 3000);
+    setTimeout(rainbow, 12000 + Math.random() * 8000);
+  }, 4000);
 })();
