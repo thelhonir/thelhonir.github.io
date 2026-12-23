@@ -4,7 +4,7 @@
 :root { --skin: #3e3e3f; --hair: #111112; --deep: #1d1d1e; --mouth: #626263; --ice: #e6e6e6; }
 * { box-sizing: border-box; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body { margin: 0; background: var(--skin); color: var(--ice); font: 400 20px/1.45 "Share Tech Mono", Consolas, monospace; overflow-x: hidden; }
+body { margin: 0; -webkit-user-select: none; user-select: none; background: var(--skin); color: var(--ice); font: 400 20px/1.45 "Share Tech Mono", Consolas, monospace; overflow-x: hidden; }
 h1, h2 { margin: 0; }
 .hide { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 header { display: flex; flex-direction: column; align-items: center; gap: min(4svh, 3.5vw + 12px, 40px); padding: min(3svh, 28px) 0 min(3svh, 28px); }
@@ -22,8 +22,7 @@ body:has(.babs:hover, .babs:focus-visible) .brows svg:first-child, body:has(.obj
 /* the moods, set on <body> by face.js, which also draws the mouth */
 [data-mood=frown] .brows svg { transform: translate(calc(var(--d, 1) * 8px), 12px) rotate(calc(var(--d, 1) * 7deg)); }
 [data-mood=wow] .brows svg { transform: translateY(-26px) rotate(calc(var(--d, 1) * -48deg)); }
-[data-mood=smirk] .brows svg:last-child { transform: translateY(-20px) rotate(9deg); }
-[data-mood=smirk] .brows svg:first-child { transform: translateY(6px) rotate(4deg); }
+[data-mood=smirk] .brows svg:last-child { transform: translateY(-6px) rotate(2deg); }
 
 /* now and then, for a moment, the rainbow of the original portrait; the name goes dark on it as the hair is */
 .face { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
@@ -36,7 +35,7 @@ h1 path { transition: fill .7s; }
 
 .edge { display: block; width: 100%; height: clamp(46px, min(8vw, 12svh), 110px); fill: var(--hair); margin-bottom: -1px; }
 /* the beard takes what is left of the window; the mouth stays close under the brows, with room for its widest shape */
-.chin { flex: 1; min-height: 124px; background: var(--hair); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 30px 0 16px; }
+.chin { flex: 1; min-height: 142px; background: var(--hair); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 30px 0 16px; }
 .mouth { display: block; overflow: visible; width: clamp(110px, 13vw, 160px); fill: #050505; stroke: var(--mouth); stroke-width: 7; stroke-linejoin: round; }
 .down { display: grid; justify-items: center; gap: 4px; padding: 4px 14px; color: #a6a6a7; text-decoration: none; }
 .down svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2; animation: nudge 1.8s ease-in-out infinite; }
@@ -44,8 +43,8 @@ h1 path { transition: fill .7s; }
 @keyframes nudge { 50% { transform: translateY(5px); } }
 .beard { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; background: var(--hair); color: var(--ice); padding: clamp(28px, 5svh, 56px) clamp(26px, 5vw, 72px) 28px; }
 
-/* the line on the right, drawn by line.js; "difference" keeps it readable on the greys and on the rainbow */
-.line { position: fixed; top: 0; right: 0; width: 72px; height: 100%; z-index: 5; pointer-events: none; mix-blend-mode: difference; fill: none; stroke: #fff; stroke-linejoin: miter; stroke-miterlimit: 12; }
+/* the line on the left, drawn by line.js (mirrored here); "difference" keeps it readable on the greys and on the rainbow */
+.line { position: fixed; top: 0; left: 0; transform: scaleX(-1); width: 72px; height: 100%; z-index: 5; pointer-events: none; mix-blend-mode: difference; fill: none; stroke: #fff; stroke-linejoin: miter; stroke-miterlimit: 12; }
 .line .rest { stroke-width: 1; opacity: .35; }
 .line .done { stroke-width: 2.5; }
 .games { width: 100%; display: grid; gap: clamp(20px, 3vw, 40px); max-width: 1320px; margin: 0 auto; }

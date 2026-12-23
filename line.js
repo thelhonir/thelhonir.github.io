@@ -1,4 +1,4 @@
-// The line on the right: solid down to where you are on the page, with a sharp bolt there that springs after the scroll and grows with its speed.
+// The line on the left (drawn for the right side and mirrored in style.css): solid down to where you are on the page, with a sharp bolt there that springs after the scroll and grows with its speed.
 (function () {
   var svg = document.querySelector('.line'), rest = svg.querySelector('.rest'), done = svg.querySelector('.done');
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
