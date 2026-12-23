@@ -1,9 +1,9 @@
 /* thelhonir.dev: the page is the face of the logo. Bun, name on the forehead, brows, and the games in the beard. */
 @font-face { font-family: "Saira XC"; src: url("assets/fonts/saira-extra-condensed-500.woff2"); font-display: swap; }
 @font-face { font-family: "Kremlin"; src: url("assets/fonts/KremlinKommisar.ttf"); font-display: swap; }
-:root { --skin: #fddec6; --hair: #373735; --deep: #262625; --mouth: #7a7a77; }
+:root { --skin: #34444f; --hair: #0c1117; --deep: #151d25; --mouth: #4d6373; --ice: #d5e1e8; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--skin); color: var(--hair); font: 500 24px/1.3 "Saira XC", "Arial Narrow", sans-serif; overflow-x: hidden; }
+body { margin: 0; background: var(--skin); color: var(--ice); font: 500 24px/1.3 "Saira XC", "Arial Narrow", sans-serif; overflow-x: hidden; }
 h1, h2 { margin: 0; }
 .hide { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 header { display: flex; flex-direction: column; align-items: center; padding-top: 28px; }
@@ -20,18 +20,18 @@ body:has(.babs:hover, .babs:focus-visible) .brows svg:first-child, body:has(.obj
 @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 
 .edge { display: block; width: 100%; height: clamp(46px, 8vw, 110px); fill: var(--hair); margin-bottom: -1px; }
-.beard { background: var(--hair); color: var(--skin); padding: 18px clamp(16px, 4vw, 56px) 34px; }
+.beard { background: var(--hair); color: var(--ice); padding: 18px clamp(16px, 4vw, 56px) 34px; }
 .mouth { display: block; width: clamp(110px, 13vw, 180px); margin: 0 auto clamp(28px, 4vw, 48px); fill: none; stroke: var(--mouth); stroke-width: 7; }
 .games { display: grid; gap: clamp(20px, 3vw, 40px); max-width: 1320px; margin: 0 auto; }
 @media (min-width: 800px) { .games { grid-template-columns: 1fr 1fr; } }
 .game { display: flex; flex-direction: column; color: inherit; text-decoration: none; background: var(--deep); }
-.game:focus-visible, footer a:focus-visible { outline: 4px solid var(--skin); outline-offset: 5px; }
+.game:focus-visible, footer a:focus-visible { outline: 4px solid var(--ice); outline-offset: 5px; }
 .art { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
 .art img { image-rendering: pixelated; }
 .text { display: grid; gap: 8px; padding: 22px 26px 26px; flex: 1; align-content: start; }
 .text strong { font-weight: 500; font-size: 40px; line-height: 1; }
-.text em { font-style: normal; color: #bdb1a6; font-size: 21px; }
-.text b { justify-self: start; margin-top: 12px; padding: 7px 18px 9px; font-weight: 500; font-size: 26px; background: var(--skin); color: var(--hair); transition: background .15s; }
+.text em { font-style: normal; color: #93a7b5; font-size: 21px; }
+.text b { justify-self: start; margin-top: 12px; padding: 7px 18px 9px; font-weight: 500; font-size: 26px; background: var(--ice); color: var(--hair); transition: background .15s; }
 .game:hover .text b { background: #fff; }
 
 .babs .art { background: url("assets/games/stars.svg") 0 0 / 200px, linear-gradient(#1b0f5c, #4b1d91 24%, #a62ba0 52%, #ff4fa8 78%, #ff8a5c); }
