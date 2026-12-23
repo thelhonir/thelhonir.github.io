@@ -1,6 +1,6 @@
 # thelhonir.dev
 
-The page of Thelhonir's games, served by GitHub Pages from `main`. Plain HTML and CSS, nothing to build.
+The page of Thelhonir's games, served by GitHub Pages from `main`. Plain HTML and CSS, nothing to build. `face.js` has the moods of the face: the order, how long each lasts and which one brings the rainbow (`acts`).
 
 - `assets/logo/`: the logo as SVG and PNG (horizontal, stacked, face alone, name alone, icon; "-light" is for dark backgrounds).
 - Fonts: Share Tech Mono (SIL OFL), Kremlin Kommisar (GPL) for the name of Objekt-418. Licences next to them.
